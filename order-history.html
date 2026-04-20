@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riwayat Pesanan – 76 SHOP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 min-h-screen">
+
+  <div id="navbar"></div>
+
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <h1 class="text-2xl font-bold text-gray-800 dark:text-white mb-6 flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg>
+      Riwayat Pesanan
+    </h1>
+
+    <div id="orders-empty" class="hidden text-center py-20">
+      <div class="flex justify-center mb-4 text-gray-300 dark:text-gray-600"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12M3.3 7 12 12l8.7-5"/><path d="m7.5 4.27 9 5.15"/></svg></div>
+      <p class="text-gray-500 dark:text-gray-400 text-lg mb-4">Belum ada pesanan</p>
+      <a href="index.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-lg font-medium">Mulai Belanja</a>
+    </div>
+
+    <div id="orders-list" class="space-y-4"></div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center px-4">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-lg font-bold text-gray-800 dark:text-white">Detail Pesanan</h2>
+        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-2xl leading-none">×</button>
+      </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/utils.js"></script>
+  <script>
+    document.getElementById('navbar').innerHTML = renderNavbar('orders');
+    initDarkMode();
+    Auth.requireAuth();
+
+    const user = Auth.getCurrentUser();
+    const allOrders = JSON.parse(localStorage.getItem('orders') || '[]');
+    const userOrders = allOrders.filter(o => o.userId === user.id);
+
+    if (userOrders.length === 0) {
+      document.getElementById('orders-empty').classList.remove('hidden');
+    } else {
+      const statusColor = {
+        'Diproses': 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400',
+        'Dikirim': 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
+        'Selesai': 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
+        'Dibatalkan': 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400'
+      };
+
+      document.getElementById('orders-list').innerHTML = userOrders.map(order => {
+        const date = new Date(order.createdAt).toLocaleDateString('id-ID', {
+          day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+        const previewItems = order.items.slice(0, 3);
+        return `
+          <div class="bg-white dark:bg-gray-800 rounded-2xl shadow p-5">
+            <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+              <div>
+                <p class="font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">${order.id}</p>
+                <p class="text-xs text-gray-400 mt-0.5">${date}</p>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full ${statusColor[order.status] || 'bg-gray-100 text-gray-600'}">
+                ${order.status}
+              </span>
+            </div>
+
+            <div class="flex gap-2 mb-3">
+              ${previewItems.map(item => `
+                <img src="${item.image}" alt="${item.name}"
+                  class="w-12 h-12 object-cover rounded-lg"
+                  onerror="this.src='https://via.placeholder.com/48?text=?'"/>
+              `).join('')}
+              ${order.items.length > 3 ? `<div class="w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center text-xs text-gray-500 font-medium">+${order.items.length - 3}</div>` : ''}
+            </div>
+
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="text-xs text-gray-500 dark:text-gray-400">${order.items.length} produk · ${order.payment}</p>
+                <p class="font-bold text-indigo-600 dark:text-indigo-400 mt-0.5">${formatRupiah(order.total)}</p>
+              </div>
+              <button onclick="showDetail('${order.id}')"
+                class="text-sm bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 text-indigo-600 dark:text-indigo-400 px-4 py-2 rounded-lg font-medium transition">
+                Lihat Detail
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function showDetail(orderId) {
+      const order = userOrders.find(o => o.id === orderId);
+      if (!order) return;
+
+      const date = new Date(order.createdAt).toLocaleDateString('id-ID', {
+        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      document.getElementById('modal-content').innerHTML = `
+        <div class="space-y-4">
+          <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-4 text-sm space-y-1">
+            <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">ID Transaksi</span><span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">${order.id}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Tanggal</span><span class="text-gray-700 dark:text-gray-300">${date}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Status</span><span class="font-medium text-gray-700 dark:text-gray-300">${order.status}</span></div>
+            <div class="flex justify-between"><span class="text-gray-500 dark:text-gray-400">Pembayaran</span><span class="text-gray-700 dark:text-gray-300">${order.payment}</span></div>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Alamat Pengiriman</p>
+            <div class="bg-gray-50 dark:bg-gray-700 rounded-xl p-4 text-sm text-gray-600 dark:text-gray-300 space-y-1">
+              <p class="font-medium">${order.shipping.name}</p>
+              <p>${order.shipping.phone}</p>
+              <p>${order.shipping.address}</p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Item Pesanan</p>
+            <div class="space-y-2">
+              ${order.items.map(item => `
+                <div class="flex gap-3 items-center bg-gray-50 dark:bg-gray-700 rounded-xl p-3">
+                  <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover rounded-lg flex-shrink-0"
+                    onerror="this.src='https://via.placeholder.com/48?text=?'"/>
+                  <div class="flex-1 min-w-0">
+                    <p class="text-sm font-medium text-gray-800 dark:text-white line-clamp-1">${item.name}</p>
+                    <p class="text-xs text-gray-400">${item.qty} x ${formatRupiah(item.price)}</p>
+                  </div>
+                  <p class="text-sm font-bold text-indigo-600 dark:text-indigo-400 flex-shrink-0">${formatRupiah(item.price * item.qty)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-4 flex justify-between items-center">
+            <span class="font-bold text-gray-800 dark:text-white">Total Pembayaran</span>
+            <span class="font-bold text-xl text-indigo-600 dark:text-indigo-400">${formatRupiah(order.total)}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('detail-modal').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
+  </script>
+</body>
+</html>

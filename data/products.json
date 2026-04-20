@@ -1,0 +1,102 @@
+[
+  {
+    "id": "p001",
+    "name": "Sepatu Sneakers Pria",
+    "category": "Sepatu",
+    "price": 350000,
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400",
+    "description": "Sepatu sneakers pria berkualitas tinggi, nyaman dipakai sehari-hari dengan sol yang empuk dan bahan breathable.",
+    "stock": 15,
+    "rating": 4.5
+  },
+  {
+    "id": "p002",
+    "name": "Kaos Polos Premium",
+    "category": "Pakaian",
+    "price": 85000,
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400",
+    "description": "Kaos polos premium bahan cotton combed 30s, adem dan tidak mudah kusut. Tersedia berbagai warna.",
+    "stock": 50,
+    "rating": 4.2
+  },
+  {
+    "id": "p003",
+    "name": "Tas Ransel Laptop",
+    "category": "Tas",
+    "price": 275000,
+    "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400",
+    "description": "Tas ransel multifungsi dengan kompartemen laptop 15 inch, bahan waterproof dan desain ergonomis.",
+    "stock": 20,
+    "rating": 4.7
+  },
+  {
+    "id": "p004",
+    "name": "Jam Tangan Casual",
+    "category": "Aksesoris",
+    "price": 450000,
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400",
+    "description": "Jam tangan casual dengan desain minimalis, tahan air hingga 30 meter dan baterai tahan lama.",
+    "stock": 10,
+    "rating": 4.3
+  },
+  {
+    "id": "p005",
+    "name": "Celana Jogger",
+    "category": "Pakaian",
+    "price": 120000,
+    "image": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=400",
+    "description": "Celana jogger bahan fleece lembut, cocok untuk olahraga maupun santai. Dilengkapi kantong samping dan belakang.",
+    "stock": 30,
+    "rating": 4.0
+  },
+  {
+    "id": "p006",
+    "name": "Headphone Wireless",
+    "category": "Elektronik",
+    "price": 580000,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400",
+    "description": "Headphone wireless dengan teknologi noise cancelling, baterai 20 jam dan suara jernih berkualitas tinggi.",
+    "stock": 8,
+    "rating": 4.8
+  },
+  {
+    "id": "p007",
+    "name": "Sandal Casual Wanita",
+    "category": "Sepatu",
+    "price": 95000,
+    "image": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400",
+    "description": "Sandal casual wanita dengan bahan kulit sintetis berkualitas, nyaman dan stylish untuk berbagai kesempatan.",
+    "stock": 25,
+    "rating": 4.1
+  },
+  {
+    "id": "p008",
+    "name": "Kemeja Flannel",
+    "category": "Pakaian",
+    "price": 165000,
+    "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400",
+    "description": "Kemeja flannel motif kotak-kotak, bahan tebal dan hangat. Cocok untuk gaya kasual maupun semi-formal.",
+    "stock": 18,
+    "rating": 4.4
+  },
+  {
+    "id": "p009",
+    "name": "Topi Baseball",
+    "category": "Aksesoris",
+    "price": 75000,
+    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400",
+    "description": "Topi baseball dengan bahan canvas berkualitas, adjustable strap dan tersedia berbagai warna menarik.",
+    "stock": 40,
+    "rating": 3.9
+  },
+  {
+    "id": "p010",
+    "name": "Smartwatch Sport",
+    "category": "Elektronik",
+    "price": 890000,
+    "image": "https://images.unsplash.com/photo-1544117519-31a4b719223d?w=400",
+    "description": "Smartwatch sport dengan fitur monitor detak jantung, GPS tracking, notifikasi HP dan tahan air IP68.",
+    "stock": 5,
+    "rating": 4.6
+  }
+]
