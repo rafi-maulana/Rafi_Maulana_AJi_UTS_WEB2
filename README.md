@@ -61,4 +61,4 @@ Buka browser ke `http://localhost:8080`
 
 ## Link Demo
 
-[GitHub Pages – 76 SHOP](#) *(update setelah deploy)*
+[GitHub Pages – 76 SHOP](https://rafi-maulana.github.io/Rafi_Maulana_AJi_UTS_WEB2/) 
